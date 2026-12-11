@@ -9,7 +9,9 @@ const DashboardLayout = ({children}: {children: React.ReactNode}) => {
         <AppSideBar/>
         <div className="flex flex-1 flex-col">
             <AppHeader/>
-        {children}
+        <div className="p-4">
+          {children}
+        </div>
         </div>
     </SidebarProvider>
   )
