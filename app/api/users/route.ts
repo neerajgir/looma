@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
     // 1. Await the asynchronous currentUser() call
     const user = await currentUser();
 
-    // 2. Return 401/404 immediately if there is no authenticated user
+    // 2. Return 401 immediately if there is no authenticated user
     if (!user) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
@@ -21,30 +21,41 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Pass the column first and value second in eq()
-    const userData = await db
-      .select()
-      .from(users)
-      .where(eq(users.email, email));
-
-    if (userData.length > 0) {
-      return NextResponse.json(userData[0]);
-    }
-
-    // 4. Insert new user if not found in database
-    const result = await db
+    // 3. Atomically insert the user, ignoring conflicts from duplicate requests
+    const inserted = await db
       .insert(users)
       .values({
         name: user.fullName ?? "Anonymous",
         email: email,
       })
+      .onConflictDoNothing({ target: users.email })
       .returning();
 
-    return NextResponse.json(result[0], { status: 201 });
-  } catch (error) {
-    console.error("Error syncing user:", error);
+    if (inserted.length > 0) {
+      return NextResponse.json(inserted[0], { status: 201 });
+    }
+
+    // 4. If the user already existed, fetch and return their record
+    const existingUser = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, email));
+
+    if (existingUser.length > 0) {
+      return NextResponse.json(existingUser[0], { status: 200 });
+    }
+
     return NextResponse.json(
-      { message: "Internal server error" },
+      { message: "Failed to create or retrieve user" },
+      { status: 500 }
+    );
+  } catch (error: unknown) {
+    console.error("Error syncing user:", error);
+    const errorMessage =
+      error instanceof Error ? error.message : "Unknown error";
+
+    return NextResponse.json(
+      { message: "Internal server error", detail: errorMessage },
       { status: 500 }
     );
   }

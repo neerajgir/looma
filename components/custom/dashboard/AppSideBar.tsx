@@ -23,6 +23,7 @@ import {
   SidebarHeader,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
+import CreateNewBoardDialog from "./CreateNewBoardDialog";
 
 export function AppSideBar() {
   const path = usePathname();
@@ -39,7 +40,7 @@ export function AppSideBar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <Button>+ Create New Board</Button>
+          <CreateNewBoardDialog/>
         </SidebarGroup>
 
         <SidebarGroup>

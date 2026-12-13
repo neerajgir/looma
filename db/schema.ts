@@ -1,4 +1,4 @@
-import { integer, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { integer, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -8,11 +8,12 @@ export const users = pgTable("users", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const posts = pgTable("posts", {
+export const projects = pgTable("projects", {
   id: serial("id").primaryKey(),
-  title: text("title").notNull(),
-  content: text("content"),
-  authorId: serial("author_id").references(() => users.id),
+  projectId: varchar("projectId").notNull().unique(),
+  userEmail: varchar("userEmail").notNull(),
+  projectName: varchar("projectName").notNull(),
+
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 export type User = typeof users.$inferSelect;
