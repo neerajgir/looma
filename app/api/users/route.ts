@@ -3,6 +3,44 @@ import { currentUser } from "@clerk/nextjs/server";
 import { eq } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
 
+export async function GET() {
+  try {
+    const user = await currentUser();
+    const email = user?.primaryEmailAddress?.emailAddress;
+
+    if (!user || !email) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const [row] = await db
+      .select({
+        id: users.id,
+        name: users.name,
+        email: users.email,
+        credits: users.credits,
+      })
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
+
+    if (!row) {
+      return NextResponse.json({
+        name: user.fullName ?? "Anonymous",
+        email,
+        credits: null,
+      });
+    }
+
+    return NextResponse.json(row);
+  } catch (error) {
+    console.error("Error reading user:", error);
+    return NextResponse.json(
+      { error: "Failed to read user" },
+      { status: 500 }
+    );
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     // 1. Await the asynchronous currentUser() call

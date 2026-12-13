@@ -9,6 +9,7 @@ import {
   getStoredAISettings,
   saveAISettings,
 } from "@/lib/ai";
+import { consumeCredit, getUserCredits } from "@/lib/credits";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -145,6 +146,19 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const credits = await getUserCredits(email);
+
+    if (credits !== null && credits <= 0) {
+      return NextResponse.json(
+        {
+          error: "CREDITS_EXHAUSTED",
+          message: "You are out of credits. Top up to keep generating.",
+          credits: 0,
+        },
+        { status: 402 }
+      );
+    }
+
     const result = await generateDiagramElements({
       settings,
       prompt,
@@ -152,7 +166,10 @@ export async function POST(req: NextRequest) {
       instruction,
     });
 
-    return NextResponse.json(result);
+    const remaining =
+      credits === null ? null : await consumeCredit(email);
+
+    return NextResponse.json({ ...result, credits: remaining });
   } catch (error) {
     if (error instanceof AIConfigurationError) {
       return NextResponse.json(

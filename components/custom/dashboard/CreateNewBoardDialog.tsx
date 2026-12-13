@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 
-const CreateNewBoardDialog = () => {
+const CreateNewBoardDialog = ({ className }: { className?: string }) => {
   const [workspaceName, setWorkspaceName] = useState("");
   const [loading, setLoading] = useState(false);
   const [dialog, setDialog] = useState(false);
@@ -28,13 +28,12 @@ const CreateNewBoardDialog = () => {
     }
     setLoading(true);
     const projectId = crypto.randomUUID();
-    const result  = await axios.post("/api/projects", {
+    await axios.post("/api/projects", {
       projectName: workspaceName,
       projectId: projectId
     });
-    console.log(result?.data);
     toast.add({
-      type: "Success",
+      type: "success",
       title: "New Workspace Created."
     })
     setLoading(false);
@@ -44,7 +43,7 @@ const CreateNewBoardDialog = () => {
   return (
    <Dialog open={dialog} onOpenChange={setDialog}>
     <DialogTrigger>
-      <Button className="w-full">
+      <Button className={className ?? "w-full"}>
         <Plus/>
         Create New Board
       </Button>

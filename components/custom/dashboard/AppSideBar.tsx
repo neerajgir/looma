@@ -4,16 +4,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
+import axios from "axios";
 import {
   ArchiveIcon,
+  CoinsIcon,
   LayoutGrid,
   SettingsIcon,
   SparkleIcon,
   UsersRound,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import {
   Sidebar,
   SidebarContent,
@@ -28,6 +29,29 @@ import CreateNewBoardDialog from "./CreateNewBoardDialog";
 export function AppSideBar() {
   const path = usePathname();
   const { user, isLoaded } = useUser();
+  const [credits, setCredits] = useState<number | null>(null);
+  const [creditsLoading, setCreditsLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    setCreditsLoading(true);
+
+    axios
+      .get<{ credits: number | null }>("/api/users")
+      .then(({ data }) => {
+        if (!cancelled) setCredits(data.credits ?? null);
+      })
+      .catch(() => {
+        if (!cancelled) setCredits(null);
+      })
+      .finally(() => {
+        if (!cancelled) setCreditsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [path]);
 
   return (
     <Sidebar>
@@ -96,16 +120,27 @@ export function AppSideBar() {
       </SidebarContent>
 
       <SidebarFooter>
-        <Button
-          variant="outline"
-          className="h-auto w-full p-4 my-3 block text-left"
+        <SidebarMenuButton
+          render={<Link href="/settings" />}
+          className="h-auto p-3"
+          isActive={path === "/settings"}
         >
-          <div className="text-sm font-normal flex justify-between">
-            <span>2 files created</span>
-            <span>total 3</span>
-          </div>
-          <Progress value={66} className="h-2 mt-2" />
-        </Button>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <CoinsIcon className="size-4" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-medium">
+              {creditsLoading
+                ? "Loading credits..."
+                : credits === null
+                  ? "No credits data"
+                  : `${credits} credit${credits === 1 ? "" : "s"}`}
+            </span>
+            <span className="block text-xs font-normal text-muted-foreground">
+              1 credit per AI generation
+            </span>
+          </span>
+        </SidebarMenuButton>
 
         <div className="flex items-center gap-3 p-2">
           {isLoaded && user?.imageUrl ? (

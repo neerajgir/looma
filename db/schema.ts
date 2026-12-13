@@ -1,4 +1,4 @@
-import { integer, jsonb, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -16,6 +16,7 @@ export const projects = pgTable("projects", {
   projectId: varchar("projectId").notNull().unique(),
   userEmail: varchar("userEmail").notNull(),
   projectName: varchar("projectName").notNull(),
+  isArchived: boolean("isArchived").default(false).notNull(),
 
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

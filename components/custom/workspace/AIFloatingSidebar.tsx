@@ -179,7 +179,7 @@ const AIFloatingSidebar = ({ onClose, loading = false, onGenerate }: Props) => {
     let cancelled = false;
 
     axios
-      .get<ProviderSettings>("/ai")
+      .get<ProviderSettings>("/api/ai")
       .then(({ data }) => {
         if (cancelled) return;
         setProvider(data);
@@ -218,7 +218,7 @@ const AIFloatingSidebar = ({ onClose, loading = false, onGenerate }: Props) => {
     setSavingSettings(true);
 
     try {
-      const { data } = await axios.put<ProviderSettings>("/ai", {
+      const { data } = await axios.put<ProviderSettings>("/api/ai", {
         apiKey: settingsForm.apiKey.trim() || undefined,
         baseUrl: settingsForm.baseUrl.trim(),
         model: settingsForm.model.trim(),

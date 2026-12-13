@@ -1,0 +1,1 @@
+ALTER TABLE "projects" ADD COLUMN "isArchived" boolean DEFAULT false NOT NULL;
