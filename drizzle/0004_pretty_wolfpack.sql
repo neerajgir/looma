@@ -1,0 +1,1 @@
+ALTER TABLE "whiteboardData" ADD COLUMN "created_at" timestamp DEFAULT now() NOT NULL;

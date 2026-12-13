@@ -1,0 +1,1 @@
+ALTER TABLE "whiteboardData" ADD COLUMN "files" jsonb;

@@ -15,6 +15,41 @@
       "when": 1797162272625,
       "tag": "0001_massive_thor",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797166978359,
+      "tag": "0002_left_lord_hawal",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797167038984,
+      "tag": "0003_rich_cyclops",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797167440922,
+      "tag": "0004_pretty_wolfpack",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797167646783,
+      "tag": "0005_dusty_black_widow",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797168011465,
+      "tag": "0006_green_korvac",
+      "breakpoints": true
     }
   ]
 }
