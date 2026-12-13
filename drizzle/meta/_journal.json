@@ -50,6 +50,13 @@
       "when": 1797168011465,
       "tag": "0006_green_korvac",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797176189076,
+      "tag": "0007_slow_gwen_stacy",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,9 @@ export const users = pgTable("users", {
   name: text("name"),
   email: text("email").notNull().unique(),
   credits: integer("credit").default(3), 
+  aiApiKey: text("aiApiKey"),
+  aiBaseUrl: text("aiBaseUrl"),
+  aiModel: text("aiModel"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
