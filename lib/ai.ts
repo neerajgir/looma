@@ -47,6 +47,11 @@ export type DiagramSettingsInput = {
   model?: string;
 };
 
+export type GeneratedDoc = {
+  title: string;
+  markdown: string;
+};
+
 export class AIConfigurationError extends Error {}
 
 function normalizeBaseUrl(value?: string | null): string {
@@ -238,10 +243,10 @@ export function createAIClient(settings: StoredAISettings): OpenAI {
   });
 }
 
-const SYSTEM_PROMPT = `You are Looma's diagram engine. You convert a written idea into an Excalidraw scene.
+const SYSTEM_PROMPT = `You are Looma's diagram engine. You convert a written idea into an Excalidraw scene and a matching written document.
 
 Return a single JSON object shaped exactly like:
-{"elements":[ ... ]}
+{"elements":[ ... ],"doc":{"title":"...","markdown":"..."}}
 
 Element rules:
 - Allowed types: "rectangle", "diamond", "ellipse", "arrow", "line", "text".
@@ -252,7 +257,17 @@ Element rules:
 - Define nodes before the arrows that use them.
 - Keep the layout readable: >= 60px gaps between nodes, flow left to right or top to bottom.
 - Use 4-14 elements unless the user explicitly asks for more. Never exceed 40.
-- No markdown, no comments, no trailing commas, no explanations outside the JSON.`;
+
+Document rules:
+- "title" is a short plain-text title, 3-8 words.
+- "markdown" is a complete GitHub-flavored markdown document.
+- Start with "# <title>".
+- Add a one-paragraph summary, then 2-4 sections such as "## Overview", "## How it works", and "## Components" or "## Steps".
+- Explain the same idea as the diagram. Mention every shape label in the diagram.
+- Use bullets and bold text for scanning. Keep it 150-350 words.
+- No code fences unless the user explicitly asks for code.
+
+No comments, no trailing commas, no explanations outside the JSON.`;
 
 function buildUserPrompt(payload: {
   prompt: string;
@@ -363,6 +378,91 @@ function sanitizeElements(value: unknown): Record<string, unknown>[] {
   return elements;
 }
 
+function fallbackTitle(prompt: string): string {
+  const firstLine =
+    prompt
+      .split("\n")
+      .map((line) => line.replace(/^[#\-*\d.\s]+/, "").trim())
+      .find(Boolean) ?? "";
+
+  return (firstLine || "Generated diagram").slice(0, 80);
+}
+
+function collectLabels(elements: Record<string, unknown>[]): string[] {
+  const labels: string[] = [];
+
+  for (const element of elements) {
+    const label = element.label as { text?: unknown } | undefined;
+    const text = label?.text ?? element.text;
+
+    if (typeof text === "string" && text.trim()) {
+      labels.push(text.trim());
+    }
+  }
+
+  return labels;
+}
+
+function buildFallbackDoc(
+  prompt: string,
+  elements: Record<string, unknown>[]
+): GeneratedDoc {
+  const title = fallbackTitle(prompt);
+  const labels = collectLabels(elements);
+  const parts = [
+    `# ${title}`,
+    "",
+    prompt.trim(),
+    "",
+    "## Overview",
+    "",
+    `This document describes **${title.toLowerCase()}** and the diagram generated alongside it.`,
+  ];
+
+  if (labels.length) {
+    parts.push("", "## Components", "");
+    for (const label of labels) {
+      parts.push(`- **${label}**`);
+    }
+  }
+
+  parts.push(
+    "",
+    "## How it works",
+    "",
+    "Follow the diagram from the starting point and move through each connected step in order. Each shape represents a single part of the flow, and arrows show how work moves between them.",
+    ""
+  );
+
+  return { title, markdown: parts.join("\n") };
+}
+
+function sanitizeDocument(
+  value: unknown,
+  prompt: string,
+  elements: Record<string, unknown>[]
+): GeneratedDoc {
+  const fallback = buildFallbackDoc(prompt, elements);
+  const raw = (value as { doc?: unknown })?.doc;
+
+  if (!raw || typeof raw !== "object") return fallback;
+
+  const doc = raw as { title?: unknown; markdown?: unknown };
+  const markdown =
+    typeof doc.markdown === "string" ? doc.markdown.trim() : "";
+  const title =
+    typeof doc.title === "string" && doc.title.trim()
+      ? doc.title.trim()
+      : fallback.title;
+
+  if (!markdown) return fallback;
+
+  return {
+    title: title.slice(0, 120),
+    markdown: markdown.slice(0, 20_000),
+  };
+}
+
 export async function generateDiagramElements(payload: {
   settings: StoredAISettings;
   prompt: string;
@@ -370,6 +470,7 @@ export async function generateDiagramElements(payload: {
   instruction?: string;
 }): Promise<{
   elements: Record<string, unknown>[];
+  doc: GeneratedDoc;
   model: string;
   baseUrl: string;
   usage: { promptTokens?: number; completionTokens?: number } | null;
@@ -411,10 +512,13 @@ export async function generateDiagramElements(payload: {
     throw new Error("Model returned an empty response.");
   }
 
-  const elements = sanitizeElements(extractJson(content));
+  const parsed = extractJson(content);
+  const elements = sanitizeElements(parsed);
+  const doc = sanitizeDocument(parsed, payload.prompt, elements);
 
   return {
     elements,
+    doc,
     model: payload.settings.model,
     baseUrl: payload.settings.baseUrl,
     usage: completion.usage

@@ -13,16 +13,19 @@ export async function GET(req: NextRequest) {
     }
 
     const archived = req.nextUrl.searchParams.get("archived") === "true";
+    const projectId = req.nextUrl.searchParams.get("projectId");
+
+    const filters = [
+      eq(projects.userEmail, email),
+      eq(projects.isArchived, archived),
+    ];
+
+    if (projectId) filters.push(eq(projects.projectId, projectId));
 
     const rows = await db
       .select()
       .from(projects)
-      .where(
-        and(
-          eq(projects.userEmail, email),
-          eq(projects.isArchived, archived)
-        )
-      )
+      .where(and(...filters))
       .orderBy(desc(projects.createdAt));
 
     return NextResponse.json(rows);

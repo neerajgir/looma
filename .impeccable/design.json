@@ -1,0 +1,385 @@
+{
+  "world": "paper-folds-pleats-deployable-orizuru-crane-sequence",
+  "sourceId": "paper-folds-pleats-deployable-orizuru-crane-sequence",
+  "thesis": "One uncut sheet becomes the finished artifact, with every crease still visible.",
+  "palette": {
+    "light": {
+      "--orizuru-ground": "#f4efe3",
+      "--orizuru-vermilion": "#d94b35",
+      "--orizuru-gold": "#c9a65c",
+      "--orizuru-sumi": "#23201c",
+      "--orizuru-sumi-muted": "#6b6660",
+      "--orizuru-paper": "#fdfcf8",
+      "--orizuru-crease": "#d94b35",
+      "--orizuru-crease-light": "#e8c5c0",
+      "--orizuru-shadow": "rgba(35, 32, 28, 0.12)"
+    },
+    "dark": {
+      "--orizuru-ground": "#1a1816",
+      "--orizuru-vermilion": "#e86b5a",
+      "--orizuru-gold": "#d4b87a",
+      "--orizuru-sumi": "#e8e4df",
+      "--orizuru-sumi-muted": "#a8a39d",
+      "--orizuru-paper": "#141211",
+      "--orizuru-crease": "#e86b5a",
+      "--orizuru-crease-light": "#4a3a36",
+      "--orizuru-shadow": "rgba(0, 0, 0, 0.35)"
+    },
+    "roles": {
+      "ground": "Page ground — pale washi",
+      "primary": "Primary action, key crease lines",
+      "accent": "Accent, fold numbers, gold leaf detail",
+      "text": "Body text, deep creases, ink",
+      "textMuted": "Secondary text, light creases",
+      "surface": "Card surfaces, elevated sheets",
+      "creaseActive": "Active fold line, primary border",
+      "creaseInactive": "Inactive fold, subtle border",
+      "shadow": "Paper lift shadow"
+    }
+  },
+  "materials": [
+    "Crease diagrams: Angular fold lines radiating from center, shown as thin vermilion strokes",
+    "Sumi ink notes: Handwritten-style annotations in sumi black, slightly irregular",
+    "Numbered fold steps: Gold circled numbers (1, 2, 3…) marking sequence",
+    "Paper texture: Subtle organic grain on elevated surfaces, never synthetic noise",
+    "Washi edges: Deckled/feathered edges on cards and panels, not perfect rectangles"
+  ],
+  "typography": {
+    "display": {
+      "fontFamily": "\"Noto Serif JP\", \"Playfair Display\", serif",
+      "fontWeight": "400/700",
+      "sizeRange": "clamp(2rem, 5vw, 4rem)",
+      "notes": "Brush-stroke character, used for hero and section heads",
+      "tracking": "-0.02em"
+    },
+    "heading": {
+      "fontFamily": "\"Noto Sans JP\", \"Inter\", sans-serif",
+      "fontWeight": "500/600",
+      "sizeRange": "clamp(1.25rem, 2.5vw, 2rem)",
+      "notes": "Clean, legible, slight humanist warmth",
+      "tracking": "-0.01em"
+    },
+    "body": {
+      "fontFamily": "\"Noto Sans JP\", \"Inter\", sans-serif",
+      "fontWeight": "400",
+      "size": "1rem",
+      "lineHeight": "1.6",
+      "notes": "Optimized for reading, generous line height",
+      "tracking": "0"
+    },
+    "mono": {
+      "fontFamily": "\"JetBrains Mono\", \"Source Code Pro\", monospace",
+      "fontWeight": "400/500",
+      "size": "0.875rem",
+      "notes": "Code, fold step numbers, technical labels"
+    },
+    "label": {
+      "fontFamily": "\"Noto Sans JP\", \"Inter\", sans-serif",
+      "fontWeight": "500",
+      "size": "0.75rem",
+      "lineHeight": "1.4",
+      "textTransform": "uppercase",
+      "letterSpacing": "0.08em",
+      "notes": "Gold or vermilion"
+    },
+    "measure": {
+      "body": "65-75ch",
+      "display": "max 40ch"
+    }
+  },
+  "surfaces": {
+    "landing": {
+      "mode": "Persuade",
+      "route": "/",
+      "file": "app/page.tsx",
+      "goal": "Demonstrate the product's unique mechanism — prompt → diagram + doc on one board — in the Orizuru world.",
+      "firstViewport": "Hero with interactive prompt composer, live proof diagram (static SVG showing crease pattern), companion doc preview side-by-side. MIT/self-host/BYOK footer strip.",
+      "visitorPath": "Land → read hook → try prompt (or watch demo) → CTA to `/sign-up` or `/dashboard`.",
+      "signatureInteraction": "Prompt input with vermilion crease-line focus state; on submit, diagram and doc \"fold into view\" with staggered reveal.",
+      "crossSurfaceReach": "Palette, crease-line focus, gold step numbers, washi cards carry into Operate surfaces.",
+      "honestRisk": "Hero demo is illustrative (labeled); real generation requires auth + credits."
+    },
+    "appShell": {
+      "mode": "Operate",
+      "routes": ["/dashboard", "/archived", "/ai", "/settings", "/workspace/[projectid]"],
+      "files": [
+        "app/(app)/layout.tsx",
+        "components/custom/dashboard/AppSideBar.tsx",
+        "components/custom/dashboard/AppHeader.tsx"
+      ],
+      "goal": "Get out of the way; the board is the work. Chrome feels like folded paper tools.",
+      "topology": "Sticky header (folded flap), collapsible sidebar (tucked flap), main canvas (uncut sheet).",
+      "controls": "Vermilion crease lines for active states, gold step numbers for sequential actions, sumi ink for labels.",
+      "stateVocabulary": "Idle (pale ground), hover (crease highlight), active (vermilion fold), saved (gold check), error (vermilion tear).",
+      "responsive": "Sidebar tucks at < 1024px; header condenses to icon flap; fold numbers stack vertically on mobile."
+    },
+    "dashboard": {
+      "mode": "Operate",
+      "route": "/dashboard",
+      "files": [
+        "app/(app)/dashboard/page.tsx",
+        "components/custom/dashboard/WelcomeBanner.tsx",
+        "components/custom/dashboard/ProjectList.tsx",
+        "components/custom/dashboard/CreateNewBoardDialog.tsx",
+        "components/custom/dashboard/CreditsCard.tsx"
+      ],
+      "consistency": "Same paper tokens, washi cards, crease-line dividers, gold step indicators for multi-step flows.",
+      "emptyStates": "Blank sheet with folded corner invitation — \"Fold your first board\" with crease lines pointing to CTA."
+    },
+    "archived": {
+      "mode": "Operate",
+      "route": "/archived",
+      "file": "app/(app)/archived/page.tsx",
+      "consistency": "Same paper tokens, washi cards, crease-line dividers."
+    },
+    "ai": {
+      "mode": "Operate",
+      "route": "/ai",
+      "file": "app/(app)/ai/page.tsx",
+      "consistency": "Same paper tokens, washi cards, crease-line dividers, gold step indicators for multi-step flows."
+    },
+    "settings": {
+      "mode": "Operate",
+      "route": "/settings",
+      "file": "app/(app)/settings/page.tsx",
+      "consistency": "Same paper tokens, washi cards, crease-line dividers. Open source section with MIT/self-host/BYOK badges."
+    },
+    "workspace": {
+      "mode": "Operate",
+      "route": "/workspace/[projectid]",
+      "files": [
+        "app/workspace/[projectid]/page.tsx",
+        "components/custom/workspace/WorkspaceHeader.tsx",
+        "components/custom/workspace/WorkspaceNavActions.tsx"
+      ],
+      "header": "Folded tab bar (whiteboard/doc) with crease indicator; save/share as paper tools.",
+      "presenceAvatars": "7px + 11px stack, sumi initials on washi, gold dot for live indicator."
+    },
+    "auth": {
+      "mode": "Persuade",
+      "routes": ["/sign-in", "/sign-up"],
+      "files": [
+        "app/sign-in/[[...sign-in]]/page.tsx",
+        "app/sign-up/[[...sign-up]]/page.tsx"
+      ],
+      "treatment": "Centered washi card on pale ground, single crease line leading to Clerk form. GitHub/MIT link in footer."
+    },
+    "sharedBoard": {
+      "mode": "Operate",
+      "route": "/share/[token]",
+      "files": [
+        "app/share/[token]/page.tsx",
+        "components/custom/workspace/SharedBoard.tsx"
+      ],
+      "treatment": "Same workspace chrome, read-only indicator as gold \"view\" stamp."
+    }
+  },
+  "components": {
+    "buttonPrimary": {
+      "worldExpression": "Vermilion washi, crease-line border, lifts on press",
+      "tokens": {
+        "background": "var(--orizuru-vermilion)",
+        "foreground": "var(--primary-foreground)",
+        "border": "var(--orizuru-crease)",
+        "hover": "var(--orizuru-vermilion)/90",
+        "active": "translateY(0)",
+        "shadow": "var(--shadow)"
+      }
+    },
+    "buttonSecondary": {
+      "worldExpression": "Pale ground, light crease border, gold label",
+      "tokens": {
+        "background": "var(--orizuru-ground)",
+        "foreground": "var(--orizuru-gold)",
+        "border": "var(--orizuru-crease-light)",
+        "hover": "var(--orizuru-crease-light)"
+      }
+    },
+    "card": {
+      "worldExpression": "Washi surface, deckled corners, paper shadow",
+      "tokens": {
+        "background": "var(--orizuru-paper)",
+        "border": "var(--orizuru-crease-light)",
+        "shadow": "var(--shadow)",
+        "radius": "12px",
+        "deckled": true
+      }
+    },
+    "cardElevated": {
+      "worldExpression": "Elevated washi surface, deeper shadow, deckled corners",
+      "tokens": {
+        "background": "var(--orizuru-paper)",
+        "border": "var(--orizuru-crease-light)",
+        "shadow": "var(--shadow-lg)",
+        "radius": "12px",
+        "deckled": true
+      }
+    },
+    "input": {
+      "worldExpression": "Crease-line bottom border, vermilion focus fold",
+      "tokens": {
+        "background": "transparent",
+        "border": "none",
+        "borderBottom": "2px solid var(--orizuru-crease-light)",
+        "focusBorderBottom": "2px solid var(--orizuru-vermilion)",
+        "placeholderColor": "var(--orizuru-sumi-muted)",
+        "color": "var(--orizuru-sumi)"
+      }
+    },
+    "tabs": {
+      "worldExpression": "Folded flaps, active tab shows vermilion crease",
+      "tokens": {
+        "background": "var(--orizuru-ground)",
+        "activeBackground": "var(--orizuru-paper)",
+        "activeBorder": "2px solid var(--orizuru-vermilion)",
+        "inactiveColor": "var(--orizuru-sumi-muted)",
+        "activeColor": "var(--orizuru-sumi)",
+        "indicator": "var(--orizuru-vermilion)"
+      }
+    },
+    "sidebar": {
+      "worldExpression": "Tucked flap, crease divider between groups",
+      "tokens": {
+        "background": "var(--orizuru-ground)",
+        "divider": "var(--orizuru-crease-light)",
+        "activeItem": {
+          "background": "var(--orizuru-paper)",
+          "borderLeft": "3px solid var(--orizuru-vermilion)"
+        },
+        "hoverItem": {
+          "color": "var(--orizuru-vermilion)"
+        }
+      }
+    },
+    "avatar": {
+      "worldExpression": "Washi circle, sumi initials, gold live dot",
+      "tokens": {
+        "background": "var(--orizuru-paper)",
+        "border": "var(--orizuru-crease-light)",
+        "textColor": "var(--orizuru-sumi)",
+        "liveIndicator": "var(--orizuru-gold)",
+        "sizes": ["7px", "11px"]
+      }
+    },
+    "tooltip": {
+      "worldExpression": "Sumi ink note on folded paper tag",
+      "tokens": {
+        "background": "var(--orizuru-sumi)",
+        "foreground": "var(--orizuru-paper)",
+        "border": "var(--orizuru-gold)",
+        "radius": "6px",
+        "fontSize": "0.75rem"
+      }
+    },
+    "separator": {
+      "worldExpression": "Single crease line (vermilion or light)",
+      "tokens": {
+        "light": "var(--orizuru-crease-light)",
+        "active": "var(--orizuru-crease)",
+        "thickness": "1px"
+      }
+    },
+    "foldNumber": {
+      "worldExpression": "Gold circled number marking sequence",
+      "tokens": {
+        "background": "var(--orizuru-gold)",
+        "color": "var(--orizuru-sumi)",
+        "size": "1.5rem",
+        "sizeLg": "2rem",
+        "fontSize": "0.75rem",
+        "fontSizeLg": "0.875rem",
+        "fontWeight": "700",
+        "borderRadius": "9999px",
+        "shadow": "var(--shadow-sm)"
+      }
+    }
+  },
+  "motion": {
+    "foldReveal": {
+      "duration": "400ms",
+      "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "stagger": "120ms",
+      "description": "Paper folding into place"
+    },
+    "creaseHighlight": {
+      "duration": "150ms",
+      "easing": "ease-out",
+      "description": "Color shift only, no scale"
+    },
+    "sidebarTuck": {
+      "duration": "200ms",
+      "easing": "exponential ease-out",
+      "properties": ["transform", "opacity"]
+    },
+    "cardLift": {
+      "duration": "100ms",
+      "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "transform": "translateY(-2px)",
+      "shadow": "var(--shadow-lg)"
+    },
+    "forbidden": [
+      "fade-only transitions",
+      "bounce",
+      "elastic",
+      "scatter effects"
+    ]
+  },
+  "responsive": {
+    "breakpoints": {
+      "mobile": "640px",
+      "tablet": "1024px",
+      "desktop": "1280px"
+    },
+    "sidebar": {
+      "desktop": "full",
+      "tablet": "icon-only",
+      "mobile": "drawer"
+    },
+    "hero": {
+      "mobile": "stacked",
+      "desktop": "side-by-side"
+    },
+    "foldNumbers": {
+      "desktop": "horizontal",
+      "mobile": "vertical stack"
+    },
+    "deckledRadius": {
+      "desktop": "8px",
+      "mobile": "4px"
+    }
+  },
+  "openSourceIdentity": {
+    "license": "MIT",
+    "licenseBadge": "vermilion on gold",
+    "github": "https://github.com/neerajgir/looma",
+    "footerTriplet": "Self-host · BYOK · MIT",
+    "noFabricated": [
+      "testimonials",
+      "metrics",
+      "customers"
+    ]
+  },
+  "utilityClasses": {
+    "paper-surface": "Base washi card surface",
+    "paper-surface-elevated": "Elevated washi card with deeper shadow",
+    "crease-line": "Active vermilion crease border",
+    "crease-line-light": "Inactive light crease border",
+    "crease-vertical": "Vertical active crease",
+    "crease-vertical-light": "Vertical inactive crease",
+    "fold-number": "Gold circled step number (base)",
+    "fold-number-lg": "Large gold circled step number",
+    "sumi-text": "Sumi black text",
+    "sumi-muted": "Muted sumi text",
+    "vermilion-text": "Vermilion accent text",
+    "gold-text": "Gold accent text",
+    "washi-ground": "Pale washi page ground",
+    "paper-lift": "Hover lift transition",
+    "fold-reveal": "Staggered fold-in animation",
+    "fold-reveal-delay-1": "120ms delay",
+    "fold-reveal-delay-2": "240ms delay",
+    "fold-reveal-delay-3": "360ms delay",
+    "fold-reveal-delay-4": "480ms delay",
+    "deckled": "Full deckled corners (12px)",
+    "deckled-sm": "Small deckled corners (8px)"
+  }
+}

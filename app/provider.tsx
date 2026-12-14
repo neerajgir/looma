@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { ThemeProvider } from "next-themes";
 import { UserDetailContext } from "@/context/UserDetailContext";
 
 const Provider = ({ children }: { children: React.ReactNode }) => {
@@ -11,7 +12,6 @@ const Provider = ({ children }: { children: React.ReactNode }) => {
     const createNewUser = async () => {
       try {
         const result = await axios.post("/api/users");
-        console.log(result.data);
         setUserDetail(result.data);
       } catch (error) {
         console.error("Failed to create/fetch user:", error);
@@ -22,9 +22,16 @@ const Provider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   return (
-    <UserDetailContext.Provider value={{ userDetail, setUserDetail }}>
-      {children}
-    </UserDetailContext.Provider>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <UserDetailContext.Provider value={{ userDetail, setUserDetail }}>
+        {children}
+      </UserDetailContext.Provider>
+    </ThemeProvider>
   );
 };
 

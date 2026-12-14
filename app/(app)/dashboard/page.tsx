@@ -1,15 +1,14 @@
-import ProjectList from '@/components/custom/dashboard/ProjectList';
-import WelcomeBanner from '@/components/custom/dashboard/WelcomeBanner';
-import { UserButton } from '@clerk/nextjs';
-import React from 'react'
+import ProjectList from "@/components/custom/dashboard/ProjectList";
+import WelcomeBanner from "@/components/custom/dashboard/WelcomeBanner";
+import React from "react";
 
 const DashboardPage = () => {
   return (
-    <div>
-        <WelcomeBanner/>
-        <ProjectList/>
+    <div className="space-y-6">
+      <WelcomeBanner />
+      <ProjectList />
     </div>
-  )
-}
+  );
+};
 
-export default DashboardPage
+export default DashboardPage;

@@ -33,15 +33,15 @@ const CreditsCard = () => {
   }, [load]);
 
   return (
-    <section className="rounded-xl border bg-card p-5">
+    <section className="paper-surface-elevated deckled p-5 border border-[var(--orizuru-crease-light)]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[var(--orizuru-gold)]/10 text-[var(--orizuru-gold)]">
             <Coins className="size-4" aria-hidden />
           </span>
           <div>
-            <h2 className="text-sm font-semibold">Credits</h2>
-            <p className="text-xs text-muted-foreground">
+            <h2 className="font-medium text-[var(--orizuru-sumi)]">Credits</h2>
+            <p className="text-xs text-[var(--orizuru-sumi-muted)]">
               1 credit per AI diagram generation.
             </p>
           </div>
@@ -49,25 +49,31 @@ const CreditsCard = () => {
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          size="icon"
           aria-label="Refresh credits"
           onClick={load}
           disabled={loading}
-          className="text-muted-foreground"
+          className="text-[var(--orizuru-sumi-muted)] hover:text-[var(--orizuru-vermilion)] hover:bg-[var(--orizuru-vermilion)]/10"
         >
-          <RefreshCw className={loading ? "animate-spin" : undefined} />
+          <RefreshCw className={loading ? "animate-spin" : undefined} size={16} />
         </Button>
       </div>
 
-      <p className="mt-4 text-3xl font-semibold tabular-nums">
-        {loading ? "—" : (credits ?? "—")}
+      <p className="mt-4 text-3xl font-semibold tabular-nums text-[var(--orizuru-sumi)]">
+        {loading ? (
+          <span className="text-[var(--orizuru-sumi-muted)]">—</span>
+        ) : credits === null ? (
+          <span className="text-[var(--orizuru-sumi-muted)]">—</span>
+        ) : (
+          credits
+        )}
       </p>
-      <p className="mt-1 text-xs text-muted-foreground">
+      <p className="mt-1 text-xs text-[var(--orizuru-sumi-muted)]">
         {credits === null
           ? "Account not synced yet. Open a board to sync."
           : credits > 0
-            ? "Ready to generate diagrams."
-            : "Out of credits. Generations are blocked until you top up."}
+          ? "Ready to generate diagrams."
+          : "Out of credits. Generations are blocked until you top up."}
       </p>
     </section>
   );

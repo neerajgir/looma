@@ -95,26 +95,26 @@ const ProjectList = ({ archived = false }: Props) => {
   };
 
   return (
-    <section className="mt-10 space-y-4">
-      <div className="flex items-center justify-between gap-3">
+    <section className="space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2">
-          <LayoutGrid className="size-4 text-muted-foreground" aria-hidden />
-          <h2 className="text-sm font-medium">
+          <LayoutGrid className="size-4 text-[var(--orizuru-sumi-muted)]" aria-hidden />
+          <h2 className="font-medium text-[var(--orizuru-sumi)]">
             {archived ? "Archived boards" : "Your boards"}
           </h2>
           {!loading && !error && (
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+            <span className="fold-number text-xs">
               {boards.length}
             </span>
           )}
         </div>
         {archived ? (
-          <Button variant="outline" size="sm" render={<Link href="/dashboard" />}>
-            <ArrowLeft aria-hidden />
+          <Button variant="outline" size="sm" render={<Link href="/dashboard" />} className="gap-1">
+            <ArrowLeft className="size-3.5" />
             All boards
           </Button>
         ) : (
-          <CreateNewBoardDialog className="w-auto" />
+          <CreateNewBoardDialog className="w-full sm:w-auto" />
         )}
       </div>
 
@@ -123,30 +123,30 @@ const ProjectList = ({ archived = false }: Props) => {
           {Array.from({ length: 4 }).map((_, index) => (
             <div
               key={index}
-              className="h-32 animate-pulse rounded-xl border bg-muted/40"
+              className="h-32 animate-pulse rounded-xl border border-[var(--orizuru-crease-light)] bg-[var(--orizuru-crease-light)]/40"
             />
           ))}
         </div>
       ) : error ? (
-        <div className="flex flex-col items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-5">
+        <div className="paper-surface p-5 border border-[var(--orizuru-vermilion)]/30 bg-[var(--orizuru-vermilion)]/5">
           <div>
-            <h3 className="text-sm font-medium text-destructive">
+            <h3 className="text-sm font-medium text-[var(--orizuru-vermilion)]">
               Boards could not be loaded
             </h3>
-            <p className="mt-0.5 text-sm text-muted-foreground">{error}</p>
+            <p className="mt-0.5 text-sm text-[var(--orizuru-sumi-muted)]">{error}</p>
           </div>
-          <Button variant="outline" size="sm" onClick={loadBoards}>
-            <RotateCw aria-hidden />
+          <Button variant="outline" size="sm" onClick={loadBoards} className="mt-3 gap-1">
+            <RotateCw className="size-3.5" />
             Try again
           </Button>
         </div>
       ) : boards.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-10 text-center">
-          <Image src="/folder.png" alt="" width={62} height={62} aria-hidden />
-          <h2 className="text-2xl font-bold">
+        <div className="paper-surface p-10 text-center border-dashed border-2 border-[var(--orizuru-crease-light)]">
+          <Image src="/folder.png" alt="" width={62} height={62} aria-hidden className="mx-auto mb-4 opacity-50" />
+          <h2 className="font-serif text-2xl font-medium text-[var(--orizuru-sumi)] mb-2">
             {archived ? "No Archived Boards" : "No Board Found"}
           </h2>
-          <p className="max-w-sm text-sm text-muted-foreground">
+          <p className="max-w-sm text-sm text-[var(--orizuru-sumi-muted)] mx-auto mb-6">
             {archived
               ? "Boards you archive will show up here."
               : "Create your first board to start brainstorming and planning."}
@@ -158,7 +158,7 @@ const ProjectList = ({ archived = false }: Props) => {
           {boards.map((board) => (
             <div
               key={board.projectId}
-              className="group relative flex h-32 flex-col justify-between rounded-xl border bg-card p-4 shadow-xs transition-colors focus-within:ring-2 focus-within:ring-ring/50 hover:border-primary/40 hover:bg-muted/40"
+              className="group relative flex h-32 flex-col justify-between rounded-xl border border-[var(--orizuru-crease-light)] bg-[var(--orizuru-paper)] p-4 shadow transition-all hover:border-[var(--orizuru-vermilion)]/40 hover:shadow-lg hover:-translate-y-0.5 focus-within:ring-2 focus-within:ring-[var(--orizuru-vermilion)]/50"
             >
               <Link
                 href={`/workspace/${board.projectId}`}
@@ -167,20 +167,20 @@ const ProjectList = ({ archived = false }: Props) => {
               />
 
               <div className="flex items-start justify-between gap-2">
-                <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--orizuru-vermilion)]/10 text-[var(--orizuru-vermilion)]">
                   <FolderIcon className="size-4" aria-hidden />
                 </span>
                 <ArrowUpRight
                   aria-hidden
-                  className="size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                  className="size-4 text-[var(--orizuru-sumi-muted)] opacity-0 transition-opacity group-hover:opacity-100"
                 />
               </div>
 
               <div className="pointer-events-none min-w-0">
-                <h3 className="truncate text-sm font-medium">
+                <h3 className="truncate font-medium text-[var(--orizuru-sumi)]">
                   {board.projectName}
                 </h3>
-                <p className="mt-0.5 text-xs text-muted-foreground">
+                <p className="mt-0.5 text-xs text-[var(--orizuru-sumi-muted)]">
                   Created{" "}
                   {formatDistanceToNow(new Date(board.createdAt), {
                     addSuffix: true,
@@ -191,16 +191,14 @@ const ProjectList = ({ archived = false }: Props) => {
               <Button
                 type="button"
                 variant="ghost"
-                size="icon-xs"
+                size="icon"
                 disabled={pendingId === board.projectId}
-                aria-label={
-                  archived ? "Restore board" : "Archive board"
-                }
+                aria-label={archived ? "Restore board" : "Archive board"}
                 title={archived ? "Restore board" : "Archive board"}
                 onClick={() => toggleArchive(board)}
-                className="absolute right-2 top-2 z-10 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                className="absolute right-2 top-2 z-10 text-[var(--orizuru-sumi-muted)] opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-[var(--orizuru-vermilion)] hover:bg-[var(--orizuru-vermilion)]/10"
               >
-                {archived ? <ArchiveRestore /> : <Archive />}
+                {archived ? <ArchiveRestore className="size-4" /> : <Archive className="size-4" />}
               </Button>
             </div>
           ))}

@@ -7,10 +7,13 @@ export const metadata = {
 
 const ArchivedPage = () => {
   return (
-    <div className="space-y-2">
-      <div>
-        <h1 className="text-2xl font-bold">Archived</h1>
-        <p className="text-sm text-muted-foreground">
+    <div className="space-y-4">
+      <div className="paper-surface p-5 sm:p-6 deckled">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="fold-number-lg">📁</span>
+          <h1 className="font-serif text-2xl font-medium text-[var(--orizuru-sumi)]">Archived</h1>
+        </div>
+        <p className="text-sm text-[var(--orizuru-sumi-muted)]">
           Restore a board to bring it back to your dashboard.
         </p>
       </div>

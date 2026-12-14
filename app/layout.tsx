@@ -27,6 +27,7 @@ export default function RootLayout({
       <html lang="en" suppressHydrationWarning className={cn("font-sans", inter.variable)}>
         <body style={{ margin: 0, padding: 0 }}>
           <Provider>{children}</Provider>
+          <Toaster/>
         </body>
       </html>
     );
@@ -34,7 +35,7 @@ export default function RootLayout({
 
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" suppressHydrationWarning>
         <body style={{ margin: 0, padding: 0 }}>
           <Provider>
             {children}

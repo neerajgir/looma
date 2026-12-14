@@ -317,12 +317,12 @@ const AIFloatingSidebar = ({ onClose, loading = false, onGenerate }: Props) => {
                 Your AI provider
               </p>
               {provider?.configured ? (
-                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                   {provider.providerName}
                   {provider.keyPreview ? ` ${provider.keyPreview}` : ""}
                 </span>
               ) : (
-                <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
                   Not connected
                 </span>
               )}
@@ -351,7 +351,7 @@ const AIFloatingSidebar = ({ onClose, loading = false, onGenerate }: Props) => {
                     </NativeSelectOption>
                   ))}
                 </NativeSelect>
-                <p className="text-[10px] leading-snug text-muted-foreground">
+                <p className="text-[11px] leading-snug text-muted-foreground">
                   {activePreset.description}
                 </p>
               </div>
@@ -363,7 +363,7 @@ const AIFloatingSidebar = ({ onClose, loading = false, onGenerate }: Props) => {
                 >
                   API key
                   {activePreset.keyOptional && (
-                    <span className="text-[10px] font-normal text-muted-foreground">
+                    <span className="text-[11px] font-normal text-muted-foreground">
                       optional
                     </span>
                   )}
@@ -505,7 +505,7 @@ const AIFloatingSidebar = ({ onClose, loading = false, onGenerate }: Props) => {
           >
             Describe what you want to create
           </label>
-          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
             {activeTool.name}
           </span>
         </div>
@@ -543,11 +543,11 @@ const AIFloatingSidebar = ({ onClose, loading = false, onGenerate }: Props) => {
 
         <div className="flex items-center justify-between gap-2 pt-0.5">
           <span className="text-[11px] leading-none text-muted-foreground">
-            <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-[10px]">
+            <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-[11px]">
               Ctrl
             </kbd>
             {" + "}
-            <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-[10px]">
+            <kbd className="rounded border border-border bg-background px-1 py-0.5 font-sans text-[11px]">
               Enter
             </kbd>{" "}
             to generate

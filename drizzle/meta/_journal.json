@@ -64,6 +64,27 @@
       "when": 1797181227825,
       "tag": "0008_bright_leech",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797181726886,
+      "tag": "0009_mute_shotgun",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797181951323,
+      "tag": "0010_sparkling_professor_monster",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797183161689,
+      "tag": "0011_nebulous_raider",
+      "breakpoints": true
     }
   ]
 }

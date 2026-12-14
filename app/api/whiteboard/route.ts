@@ -1,20 +1,84 @@
 import { db, WhiteboardData } from "@/db";
-import { currentUser } from "@clerk/nextjs/server";
+import { canEdit, getBoardAccess } from "@/lib/board-access";
+import { eq } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
+
+export async function GET(req: NextRequest) {
+  try {
+    const projectId = req.nextUrl.searchParams.get("projectId");
+    const token = req.nextUrl.searchParams.get("token");
+
+    if (!projectId) {
+      return NextResponse.json(
+        { error: "projectId is required" },
+        { status: 400 }
+      );
+    }
+
+    const access = await getBoardAccess(projectId, token);
+
+    if (!access) {
+      return NextResponse.json(
+        { error: "You do not have access to this board." },
+        { status: 403 }
+      );
+    }
+
+    const [row] = await db
+      .select()
+      .from(WhiteboardData)
+      .where(eq(WhiteboardData.projectId, projectId))
+      .limit(1);
+
+    return NextResponse.json({
+      projectId,
+      projectName: access.projectName,
+      permission: access.permission,
+      elements: row?.elements ?? [],
+      appState: row?.appState ?? {},
+      files: row?.files ?? {},
+      updatedAt: row?.updatedAt?.toISOString() ?? null,
+    });
+  } catch (error) {
+    console.error("Failed to load whiteboard data:", error);
+    return NextResponse.json(
+      { error: "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
-    const user = await currentUser();
-    if (!user) {
-      return NextResponse.json({ error: "Unauthorized User" }, { status: 401 });
-    }
-
-    const { projectId, elements, files, appState } = await req.json();
+    const { projectId, token, elements, files, appState } = await req.json();
 
     if (!projectId) {
       return NextResponse.json(
         { error: "Project Info Missing." },
         { status: 400 }
+      );
+    }
+
+    if (!Array.isArray(elements)) {
+      return NextResponse.json(
+        { error: "elements must be an array." },
+        { status: 400 }
+      );
+    }
+
+    const access = await getBoardAccess(projectId, token);
+
+    if (!access) {
+      return NextResponse.json(
+        { error: "You do not have access to this board." },
+        { status: 403 }
+      );
+    }
+
+    if (!canEdit(access.permission)) {
+      return NextResponse.json(
+        { error: "This board is view-only." },
+        { status: 403 }
       );
     }
 
@@ -32,12 +96,15 @@ export async function POST(req: NextRequest) {
           elements,
           appState,
           files,
-          updatedAt: new Date()
+          updatedAt: new Date(),
         },
       })
       .returning();
 
-    return NextResponse.json(result, { status: 200 });
+    return NextResponse.json({
+      updatedAt: result?.updatedAt?.toISOString() ?? new Date().toISOString(),
+      permission: access.permission,
+    });
   } catch (error) {
     console.error("Failed to save whiteboard data:", error);
     return NextResponse.json(
