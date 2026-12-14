@@ -12,6 +12,11 @@
   <a href="https://github.com/neerajgir/looma"><img src="https://img.shields.io/github/stars/neerajgir/looma?style=flat&logo=github" alt="GitHub stars" /></a>
   <a href="https://github.com/neerajgir/looma/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://github.com/neerajgir/looma/issues"><img src="https://img.shields.io/github/issues/neerajgir/looma" alt="GitHub issues" /></a>
+  <a href="https://looma-eta-lemon.vercel.app/"><img src="https://img.shields.io/badge/live-demo-looma--eta--lemon-blue" alt="Live demo" /></a>
+</p>
+
+<p align="center">
+  <a href="https://looma-eta-lemon.vercel.app/"><strong>▶ Try the live demo</strong></a>
 </p>
 
 ---
@@ -554,6 +559,7 @@ Copyright (c) 2024 Looma contributors
 
 ## Links
 
+- **Live Demo**: https://looma-eta-lemon.vercel.app/
 - **Repository**: https://github.com/neerajgir/looma
 - **Issues**: https://github.com/neerajgir/looma/issues
 - **License**: https://github.com/neerajgir/looma/blob/main/LICENSE
